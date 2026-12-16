@@ -360,6 +360,7 @@ def cache_restore(
     role_arn: Optional[str] = None,
     region: Optional[str] = None,
     command_type: Optional[EvgCommandType] = None,
+    display_name: Optional[str] = None,
 ) -> BuiltInCommand:
     """
     Command to restore a cache from S3.
@@ -375,6 +376,7 @@ def cache_restore(
     :param role_arn: ARN to assume for S3 access (mutually exclusive with static credentials).
     :param region: S3 region (defaults to us-east-1).
     :param command_type: How failures should be reported.
+    :param display_name: A human-readable name for the command object.
     :return: cache.restore command.
     """
     return BuiltInCommand(
@@ -392,6 +394,7 @@ def cache_restore(
             "region": region,
         },
         type=command_type,
+        display_name=display_name,
     )
 
 
@@ -408,6 +411,7 @@ def cache_save(
     role_arn: Optional[str] = None,
     region: Optional[str] = None,
     command_type: Optional[EvgCommandType] = None,
+    display_name: Optional[str] = None,
 ) -> BuiltInCommand:
     """
     Command to save a cache to S3.
@@ -424,6 +428,7 @@ def cache_save(
     :param role_arn: ARN to assume for S3 access (mutually exclusive with static credentials).
     :param region: S3 region (defaults to us-east-1).
     :param command_type: How failures should be reported.
+    :param display_name: A human-readable name for the command object.
     :return: cache.save command.
     """
     return BuiltInCommand(
@@ -442,6 +447,7 @@ def cache_save(
             "region": region,
         },
         type=command_type,
+        display_name=display_name,
     )
 
 
