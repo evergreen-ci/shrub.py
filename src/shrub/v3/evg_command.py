@@ -186,7 +186,7 @@ class BuiltInCommand(BaseModel):
     * command: Name of command to call.
     * params: Value of parameters to pass to call.
     * type: How failures should be represented.
-    * display_name: A human-readable name for the command object
+    * display_name: an optional user defined display name for the command.
     * params_yaml: Value of parameters in yaml format.
     """
 
@@ -376,7 +376,7 @@ def cache_restore(
     :param role_arn: ARN to assume for S3 access (mutually exclusive with static credentials).
     :param region: S3 region (defaults to us-east-1).
     :param command_type: How failures should be reported.
-    :param display_name: A human-readable name for the command object.
+    :param display_name: An optional user defined display name for the command.
     :return: cache.restore command.
     """
     return BuiltInCommand(
@@ -428,7 +428,7 @@ def cache_save(
     :param role_arn: ARN to assume for S3 access (mutually exclusive with static credentials).
     :param region: S3 region (defaults to us-east-1).
     :param command_type: How failures should be reported.
-    :param display_name: A human-readable name for the command object.
+    :param display_name: An optional user defined display name for the command.
     :return: cache.save command.
     """
     return BuiltInCommand(
@@ -904,6 +904,7 @@ def s3_put(
     visibility: Optional[S3Visibility] = None,
     command_type: Optional[EvgCommandType] = None,
     aws_session_token: Optional[str] = None,
+    command_display_name: Optional[str] = None,
 ) -> BuiltInCommand:
     """
     Command to upload a file to S3.
@@ -918,11 +919,12 @@ def s3_put(
     :param bucket: S3 bucket to upload to.
     :param permissions: Permissions to upload with.
     :param content_type: Content type of files.
-    :param display_name: Name to store files under.
+    :param display_name: An optional user defined display name for the uploaded file as shown in the Evergreen UI.
     :param optional: If True, missing files will not cause a failure.
     :param region: AWS region to upload to.
     :param visibility: S3 visibility to upload with.
     :param command_type: How failures should be reported.
+    :param command_display_name: An optional user defined display name for the command.
     :return: s3.put command.
     """
     return BuiltInCommand(
@@ -944,7 +946,7 @@ def s3_put(
             "visibility": visibility,
         },
         type=command_type,
-        display_name=display_name,
+        display_name=command_display_name,
     )
 
 
