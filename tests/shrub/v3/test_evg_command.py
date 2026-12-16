@@ -155,3 +155,50 @@ class TestBuiltInCommands:
                 ]
             },
         }
+
+    def test_display_name(self):
+        """Test that the display_name property is serialized"""
+        cmd = under_test.BuiltInCommand(
+            command="subprocess.exec",
+            params={},
+            type="setup",
+            display_name="foo",
+        )
+        data = cmd.model_dump(exclude_none=True)
+        assert data == {
+            "command": "subprocess.exec",
+            "params": {},
+            "type": "setup",
+            "display_name": "foo",
+        }
+
+    def test_s3_put_display_names(self):
+        """Test that s3.put's params display_name and the command display_name are distinct"""
+        cmd = under_test.s3_put(
+            remote_file="path/to/file",
+            aws_key="${aws_key}",
+            aws_secret="${aws_secret}",
+            bucket="my-bucket",
+            permissions="public-read",
+            content_type="application/x-tar",
+            display_name="file display name",
+            command_display_name="command display name",
+        )
+
+        assert cmd.command == "s3.put"
+        assert cmd.params["display_name"] == "file display name"
+        assert cmd.display_name == "command display name"
+
+    def test_s3_put_command_display_name_default(self):
+        cmd = under_test.s3_put(
+            remote_file="path/to/file",
+            aws_key="${aws_key}",
+            aws_secret="${aws_secret}",
+            bucket="my-bucket",
+            permissions="public-read",
+            content_type="application/x-tar",
+            display_name="file display name",
+        )
+
+        assert cmd.params["display_name"] == "file display name"
+        assert cmd.display_name is None

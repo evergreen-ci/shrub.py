@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.13.0 - 2026-12-16
+- Add `display_name` field to `shrub.v3.evg_command.BuiltInCommand` and all command creation functions.
+
 ## 3.12.0 - 2026-11-17
 - Add `allowed_requesters` field to `shrub.v3.evg_task.EvgTask`, `shrub.v3.evg_task.EvgTaskRef`, and `shrub.v3.evg_build_variant.BuildVariant`.
 
