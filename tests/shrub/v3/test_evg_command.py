@@ -172,6 +172,19 @@ class TestBuiltInCommands:
             "display_name": "foo",
         }
 
+    def test_kwargs_forwarded_to_builtin_command(self):
+        """Additional keyword arguments are forwarded to BuiltInCommand"""
+        cmd = under_test.subprocess_exec(
+            binary="echo",
+            args=["hello"],
+            display_name="say hello",
+            params_yaml="foo: bar",
+        )
+
+        assert cmd.command == "subprocess.exec"
+        assert cmd.display_name == "say hello"
+        assert cmd.params_yaml == "foo: bar"
+
     def test_s3_put_display_names(self):
         """Test that s3.put's params display_name and the command display_name are distinct"""
         cmd = under_test.s3_put(
